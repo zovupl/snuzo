@@ -357,7 +357,7 @@ model-viewer.lidopen{clip-path:inset(0)}
   <div class="stage">
     <model-viewer data-drag class="mv" id="heroMv" src="img/3d/mango.gltf?v=11262221" camera-orbit="-18deg 62deg 2.6m" interaction-prompt="none" shadow-intensity="1" shadow-softness="1" exposure="1" environment-image="neutral" tone-mapping="neutral" field-of-view="30deg" min-field-of-view="30deg" max-field-of-view="30deg" min-camera-orbit="auto 3deg 0.5m" max-camera-orbit="auto 177deg 20m" interpolation-decay="120" alt="Puszka SNUZO w 3D"></model-viewer>
   </div>
-  <div class="flav" id="flav" role="group" aria-label="Wybierz smak"></div>
+  <div class="flav" id="flav" role="group" aria-label="Wybierz smak"></div><div class="shopver" style="margin:14px 0 0"><div class="seg" role="group" aria-label="Wersja"><button type="button" data-v="classic" aria-pressed="true">Original</button><button type="button" data-v="light" aria-pressed="false">LIGHT</button></div></div>
   <button class="lidbtn" type="button" id="heroLid" aria-pressed="false">Otwórz puszkę</button>
   <p class="flavname"><span id="flavName">Mango</span></p>
 </section>
@@ -374,7 +374,7 @@ model-viewer.lidopen{clip-path:inset(0)}
 <section class="sec" id="smaki" aria-labelledby="smaki-h">
   <div class="wrap">
     <h2 class="h2" id="smaki-h">Smaki</h2>
-    <div class="shopver"><div class="seg" role="group" aria-label="Wersja"><button type="button" data-v="classic" aria-pressed="true">Klasyczna</button><button type="button" data-v="light" aria-pressed="false">LIGHT</button></div></div><ul class="tiles" id="shop"></ul>
+    <div class="shopver"><div class="seg" role="group" aria-label="Wersja"><button type="button" data-v="classic" aria-pressed="true">Original</button><button type="button" data-v="light" aria-pressed="false">LIGHT</button></div></div><ul class="tiles" id="shop"></ul>
     <p class="note">Ceny brutto. Płatność BLIK, kartą lub przelewem. Dostawa InPost.</p>
   </div>
 </section>
@@ -526,10 +526,10 @@ document.querySelectorAll("model-viewer").forEach(m=>{if(m.id!=="dnoMv"&&m.id!==
 
 /* hero */
 const heroMv=$("heroMv"),heroS=spinner(heroMv);heroS.r=matchMedia("(max-width:699px)").matches?"3m":"1.95m";heroS.ph0=62;heroS.ph0=56;heroS.on=true;track(heroS);let cur=4;
-function pick(i){cur=i;const[s,n,c,t]=F[i];root.style.setProperty("--t",t);root.style.setProperty("--c",c);
+let heroL=false;function pick(i){i=i%6;cur=i+(heroL?6:0);const[s,n,c,t]=F[cur];root.style.setProperty("--t",t);root.style.setProperty("--c",c);
   heroMv.src=IMG+"3d/"+s+".gltf?v=11262221";heroMv.alt="Puszka SNUZO "+n+" w 3D";
-  $("flavName").textContent=n;$("flavEyebrow").textContent=n;{const pp=window.SnuzoStore&&SnuzoStore.product(s);$("heroBuy").textContent=pp?"Kup za "+SnuzoStore.price(pp):"Kup teraz"};$("flav").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i))}
-$("flav").innerHTML=F.map(([s,n,c])=>`<button type="button" style="--c:${c}" aria-label="${n}"></button>`).join("");
+  $("flavName").textContent=n;$("flavEyebrow").textContent=n;{const pp=window.SnuzoStore&&SnuzoStore.product(s);$("heroBuy").textContent=pp?"Kup za "+SnuzoStore.price(pp):"Kup teraz"};$("flav").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i))}window.snzSetV=v=>{heroL=v==="light";pick(cur);document.getElementById("shop").dataset.v=v;document.querySelectorAll(".seg button[data-v]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v))};
+$("flav").innerHTML=F.slice(0,6).map(([s,n,c])=>`<button type="button" style="--c:${c}" aria-label="${n}"></button>`).join("");
 $("flav").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{loadMV();pick(i)});
 $("flav").querySelectorAll("button")[cur].setAttribute("aria-pressed","true");root.style.setProperty("--t",F[cur][3]);
 heroMv.addEventListener("load",()=>{lid(heroMv);const b=$("heroLid");b.textContent="Otwórz puszkę";b.setAttribute("aria-pressed","false")});
@@ -605,6 +605,6 @@ if("IntersectionObserver"in window&&!reduce){const io=new IntersectionObserver(e
 })();
 </script>
 <div class="demo-bar">DEMO · podgląd wersji LIGHT · zamówienia tylko na snuzo.pl</div>
-<script>document.querySelectorAll(".shopver button").forEach(b=>b.onclick=()=>{document.getElementById("shop").dataset.v=b.dataset.v;document.querySelectorAll(".shopver button").forEach(x=>x.setAttribute("aria-pressed",x===b));window.dispatchEvent(new Event("scroll"))});</script>
+<script>document.querySelectorAll(".shopver button").forEach(b=>b.onclick=()=>{window.snzSetV?snzSetV(b.dataset.v):0;window.dispatchEvent(new Event("scroll"))});</script>
 </body>
 </html>
