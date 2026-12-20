@@ -127,7 +127,7 @@ model-viewer.ok{opacity:1}
 .b .mid{font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.03em;color:var(--ink);margin-bottom:8px}
 .b4{display:grid;grid-template-columns:1fr;gap:10px;align-items:end}
 .b4mv{position:relative;width:min(90%,420px);aspect-ratio:1/.8;margin:0 auto;pointer-events:none}.b4mv model-viewer{position:absolute;inset:0;width:100%;height:100%}
-@media (min-width:860px){.bento{grid-template-columns:repeat(6,1fr)}.b1,.b2,.b3{grid-column:span 2}.b4{grid-column:span 4;grid-template-columns:1.1fr 1fr;align-items:center}.b5{grid-column:span 2}}
+@media (min-width:860px){.bento{grid-template-columns:repeat(6,1fr)}.b1,.b2,.b3{grid-column:span 2}.b4{grid-column:span 4;grid-template-columns:1.1fr 1fr;align-items:center}.b5{grid-column:span 2;justify-content:center}}
 
 /* steps */
 .steps{display:grid;gap:16px}
@@ -328,16 +328,20 @@ model-viewer.lidopen{clip-path:inset(0)}
 .b5 a{color:#0066cc;text-decoration:none;font-size:16px}.b5 a:hover{text-decoration:underline}
 </style>
 <style>
+/* ikony „Jak używać” */
+.steps .ic{width:96px;height:96px;display:block;margin:2px 0 26px -4px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.steps .ic .ac{fill:#f26f2d;stroke:none}.steps .ic .ac-f{fill:#f26f2d;stroke:none}.steps .ic .dot{fill:var(--ink);stroke:none}
 /* 10-pak */
 [data-pk][hidden]{display:none!important}
 .tile .tl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
 .tile .pkl{font-size:14px;font-weight:600;margin-top:8px;text-decoration:none;color:#1f7a45}.tile .pkl:hover{text-decoration:underline}
 @media(max-width:699px){.tile .pkl{font-size:12px}.hero .ctas{gap:12px 10px}.hero .ctas .btn{padding:0 18px;font-size:15px}.hero .ctas .lnk{flex-basis:100%}}
+.pk{background:var(--pt,#f6e2d4);transition:background .4s}
 .pk .pg{display:grid;gap:26px}
 .pk .pim{width:100%;aspect-ratio:1500/1177;object-fit:contain;transition:opacity .18s}
 .pk .h2{margin-bottom:10px}
 .pk .ld{font-size:clamp(22px,2.6vw,28px);font-weight:600;letter-spacing:-.025em;line-height:1.2}
-.pk .ls{color:var(--mute);margin-top:8px}
+.pk .ls{color:var(--ink2);margin-top:8px}
 .pk .pl{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .pk .pl button{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 13px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:15px;font-weight:600}
 .pk .pl button[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--ink)}
@@ -345,8 +349,8 @@ model-viewer.lidopen{clip-path:inset(0)}
 .pk .pl i{width:14px;height:14px;border-radius:50%;background:var(--c)}
 .pk .pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:26px}
 .pk .pr strong{font-size:40px;line-height:1.1;letter-spacing:-.035em}
-.pk .pr s{color:var(--mute);font-size:19px}
-.pk .pr em{font-style:normal;font-weight:600;font-size:15px;color:#1f7a45}
+.pk .pr s{color:var(--ink2);font-size:19px}
+.pk .pr em{font-style:normal;font-weight:600;font-size:15px;color:#17633a}
 .pk .btn{width:100%;margin-top:18px;height:54px}.pk .btn:disabled{opacity:.35;cursor:default}
 @media(min-width:900px){.pk .pg{grid-template-columns:1.3fr 1fr;gap:56px;align-items:center}}
 </style>
@@ -401,7 +405,7 @@ model-viewer.lidopen{clip-path:inset(0)}
   </div>
 </section>
 
-<section class="sec alt pk" id="pack" aria-labelledby="pack-h" hidden>
+<section class="sec pk" id="pack" aria-labelledby="pack-h" hidden>
   <div class="wrap pg">
     <img class="pim" id="pkImg" src="img/pak-mango.webp" width="1500" height="1177" alt="10 puszek SNUZO Mango" loading="lazy">
     <div>
@@ -415,31 +419,31 @@ model-viewer.lidopen{clip-path:inset(0)}
   </div>
 </section>
 
-<section class="sec" id="cechy" aria-labelledby="cechy-h">
+<section class="sec alt" id="cechy" aria-labelledby="cechy-h">
   <div class="wrap">
     <h2 class="h2" id="cechy-h">O produkcie</h2>
     <div class="bento">
       <div class="b b1"><p class="big">0%</p><p>nikotyny i kofeiny</p></div>
       <div class="b b2"><p class="big">20</p><p>saszetek w puszce</p></div>
       <div class="b b3"><p class="big">5–20<small> min</small></p><p>jedna saszetka</p></div>
-      <div class="b b4"><div class="b4mv"><img class="fb" src="img/hd-jagoda-p.webp" alt="" loading="lazy"><model-viewer id="benMv" src="img/3d/jagoda.gltf?v=12170100" loading="lazy" camera-target="0m 0.35m 0m" camera-orbit="0deg 70deg 2.2m" interaction-prompt="none" shadow-intensity="1" shadow-softness="1" exposure="1" environment-image="neutral" tone-mapping="neutral" field-of-view="30deg" min-field-of-view="30deg" max-field-of-view="30deg" min-camera-orbit="auto auto 0.5m" max-camera-orbit="auto auto 20m" alt="Puszka SNUZO Jagoda w 3D"></model-viewer></div><div><p class="mid">Miejsce na zużyte saszetki</p><p>W wieczku jest osobna przegródka.</p></div></div>
+      <div class="b b4"><div class="b4mv"><img class="fb" src="img/hd-jagoda-p.webp" alt="" loading="lazy"><model-viewer id="benMv" src="img/3d/jagoda.gltf?v=12170100" loading="lazy" camera-target="0m 0.08m 0m" camera-orbit="0deg 70deg 2.2m" interaction-prompt="none" shadow-intensity="1" shadow-softness="1" exposure="1" environment-image="neutral" tone-mapping="neutral" field-of-view="30deg" min-field-of-view="30deg" max-field-of-view="30deg" min-camera-orbit="auto auto 0.5m" max-camera-orbit="auto auto 20m" alt="Puszka SNUZO Jagoda w 3D"></model-viewer></div><div><p class="mid">Miejsce na zużyte saszetki</p><p>W wieczku jest osobna przegródka.</p></div></div>
       <div class="b b5"><p class="mid">Bez tytoniu</p><p>Celuloza, woda, aromat, sól.</p><p><a href="#sklad">Pełny skład ›</a></p></div>
     </div>
   </div>
 </section>
 
-<section class="sec alt" id="jak" aria-labelledby="jak-h">
+<section class="sec" id="jak" aria-labelledby="jak-h">
   <div class="wrap">
     <h2 class="h2" id="jak-h">Jak używać</h2>
     <ol class="steps">
-      <li><span>1</span><h3>Włóż saszetkę</h3><p>Jedną pod górną wargę albo pod język.</p></li>
-      <li><span>2</span><h3>Zostaw na 5–20 minut</h3><p>Nie połykaj i nie rozrywaj saszetki.</p></li>
-      <li><span>3</span><h3>Wyrzuć do kosza</h3><p>Maksymalnie 10 saszetek dziennie.</p></li>
+      <li><svg class="ic" viewBox="0 0 96 96" aria-hidden="true"><path d="M8 47C20 32 33 24 40 24c4 0 6 3 8 3s4-3 8-3c7 0 20 8 32 23"/><path d="M8 47c10 20 25 29 40 29s30-9 40-29"/><path d="M8 47c14-5 26-7 40-7s26 2 40 7"/><path d="M8 47c14 9 26 12 40 12s26-3 40-12"/><rect class="ac" x="50" y="36" width="23" height="12" rx="4" transform="rotate(7 61 42)"/></svg><span>1</span><h3>Włóż saszetkę</h3><p>Jedną pod górną wargę albo pod język.</p></li>
+      <li><svg class="ic" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="50" r="34"/><path class="ac-f" d="M48 50L61.50 26.62A27 27 0 0 1 71.38 63.50Z"/><path d="M48 50V27M40 8h16M48 8v8M75 19l5 5"/><circle class="dot" cx="48" cy="50" r="3"/></svg><span>2</span><h3>Zostaw na 5–20 minut</h3><p>Nie połykaj i nie rozrywaj saszetki.</p></li>
+      <li><svg class="ic" viewBox="0 0 96 96" aria-hidden="true"><path d="M20 38h56M26 38l5 44a5 5 0 0 0 5 4h24a5 5 0 0 0 5-4l5-44M41 52l2 20M55 52l-2 20"/><rect class="ac" x="36" y="12" width="23" height="12" rx="4" transform="rotate(-16 48 18)"/></svg><span>3</span><h3>Wyrzuć do kosza</h3><p>Maksymalnie 10 saszetek dziennie.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="sec" id="sklad" aria-labelledby="sklad-h">
+<section class="sec alt" id="sklad" aria-labelledby="sklad-h">
   <div class="wrap comp">
     <div class="mvbox"><img class="fb" src="img/hd-jagoda-bot.webp" alt="" loading="lazy"><model-viewer data-drag id="dnoMv" src="img/3d/jagoda.gltf?v=12170100" camera-orbit="20deg 142deg 1.9m" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" tone-mapping="neutral" field-of-view="30deg" min-field-of-view="30deg" max-field-of-view="30deg" min-camera-orbit="auto 3deg 0.5m" max-camera-orbit="auto 177deg 20m" interpolation-decay="120" loading="lazy" alt="Dno puszki SNUZO z etykietą"></model-viewer></div>
     <div>
@@ -455,7 +459,7 @@ model-viewer.lidopen{clip-path:inset(0)}
   </div>
 </section>
 
-<section class="sec alt" id="spilantol" aria-labelledby="spil-h">
+<section class="sec" id="spilantol" aria-labelledby="spil-h">
   <div class="wrap">
     <h2 class="h2" id="spil-h">Skąd to mrowienie?</h2>
     <dl class="specs spil">
@@ -472,15 +476,15 @@ model-viewer.lidopen{clip-path:inset(0)}
         <li>działanie przeciwbólowe* – dane głównie przedkliniczne</li>
       </ul></dd></div>
       <div><dt>*Źródło: badania naukowe i literatura źródłowa</dt><dd><ul class="spil-l spil-s">
-        <li>Wpływ suplementacji spilantolem (SA3X) na wielkość i siłę mięśni u zdrowych mężczyzn – randomizowane badanie kliniczne kontrolowane placebo (2025)</li>
-        <li>Krytyczna analiza wyników badania nad wpływem Spilanthes acmella na siłę mięśniową – Examine (2025)</li>
-        <li>Wpływ suplementacji Spilanthes acmella na stężenie testosteronu u mężczyzn z zaburzeniami erekcji (2022)</li>
-        <li>Ocena stężenia testosteronu po trzech miesiącach suplementacji SA3X (2022)</li>
-        <li>Potencjalny wpływ ekstraktu Spilanthes acmella na masę mięśniową i sprawność seksualną mężczyzn (2021)</li>
-        <li>Wpływ suplementacji SA3X na profil lipidowy u osób z dyslipidemią – randomizowane badanie kliniczne (2024)</li>
-        <li>Ocena skuteczności SA3X w zaburzeniach erekcji – potrójnie zaślepione badanie kontrolowane placebo (2022)</li>
-        <li>Skład chemiczny i właściwości biologiczne Acmella oleracea – przegląd literatury naukowej (2022)</li>
-        <li>Potencjał terapeutyczny roślin z rodzaju Acmella w zaburzeniach układu mięśniowo-szkieletowego – przegląd systematyczny (2025)</li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/40323176/" target="_blank" rel="noopener">Wpływ suplementacji spilantolem (SA3X) na wielkość i siłę mięśni u zdrowych mężczyzn – randomizowane badanie kliniczne kontrolowane placebo (2025)</a></li>
+        <li><a href="https://examine.com/research-feed/study/9RpYA1/" target="_blank" rel="noopener">Krytyczna analiza wyników badania nad wpływem Spilanthes acmella na siłę mięśniową – Examine (2025)</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/36818267/" target="_blank" rel="noopener">Wpływ suplementacji Spilanthes acmella na stężenie testosteronu u mężczyzn z zaburzeniami erekcji (2022)</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/35898380/" target="_blank" rel="noopener">Ocena stężenia testosteronu po trzech miesiącach suplementacji SA3X (2022)</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/35136796/" target="_blank" rel="noopener">Potencjalny wpływ ekstraktu Spilanthes acmella na masę mięśniową i sprawność seksualną mężczyzn (2021)</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/39112016/" target="_blank" rel="noopener">Wpływ suplementacji SA3X na profil lipidowy u osób z dyslipidemią – randomizowane badanie kliniczne (2024)</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9084856/" target="_blank" rel="noopener">Ocena skuteczności SA3X w zaburzeniach erekcji – potrójnie zaślepione badanie kontrolowane placebo (2022)</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9608073/" target="_blank" rel="noopener">Skład chemiczny i właściwości biologiczne Acmella oleracea – przegląd literatury naukowej (2022)</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12250362/" target="_blank" rel="noopener">Potencjał terapeutyczny roślin z rodzaju Acmella w zaburzeniach układu mięśniowo-szkieletowego – przegląd systematyczny (2025)</a></li>
       </ul><small>Przytoczone publikacje przedstawiają aktualny stan badań nad potencjalnymi właściwościami biologicznymi spilantolu oraz ekstraktów roślinnych zawierających ten związek. Opisywane efekty wymagają dalszej niezależnej weryfikacji klinicznej.</small></dd></div>
     </dl>
   </div>
@@ -637,7 +641,7 @@ function draw(){const any=ORDER.some(pk);$("pack").hidden=!any;if(!any)return;
   if(want){want=0;requestAnimationFrame(()=>$("pack").scrollIntoView())}
   if(!pk(cur))cur=ORDER.find(ok)||ORDER.find(pk);
   L.querySelectorAll("button").forEach(b=>{b.setAttribute("aria-checked",b.dataset.s===cur);b.disabled=!ok(b.dataset.s)});
-  const n=by(cur)[1],u=IMG+"pak-"+cur+".webp",im=$("pkImg");if(im.getAttribute("src")!==u){im.src=u;im.alt="10 puszek SNUZO "+n}
+  $("pack").style.setProperty("--pt",by(cur)[3]);const n=by(cur)[1],u=IMG+"pak-"+cur+".webp",im=$("pkImg");if(im.getAttribute("src")!==u){im.src=u;im.alt="10 puszek SNUZO "+n}
   const p=pk(cur),one=S.product(cur),sum=one?Number(one.prices.price)*10:0,d=sum-Number(p.prices.price);
   $("pkNew").textContent=S.price(p);$("pkOld").textContent=d>0?S.money(String(sum),p.prices):"";$("pkSav").textContent=d>0?"Oszczędzasz "+S.money(String(d),p.prices):"";
   $("pkAdd").disabled=!ok(cur)}
@@ -655,8 +659,8 @@ const dnoMv=$("dnoMv"),dnoS=spinner(dnoMv);dnoS.ph0=142;dnoS.amp=4;dnoS.r="1.9m"
 if("IntersectionObserver"in window)new IntersectionObserver(es=>es.forEach(e=>{dnoS.on=e.isIntersecting;if(e.isIntersecting)loadMV()}),{threshold:.3}).observe(dnoMv);
 
 /* bento: puszka kręci się i otwiera sama */
-const benMv=$("benMv"),benS=spinner(benMv);benS.r="2.2m";benS.ph0=70;benS.amp=4;benS.sp=.7;track(benS);
-let benT=null;const benLoop=()=>{if(!benS.on)return;try{const d=benMv.duration||1.5;benMv.currentTime=0;benMv.play();setTimeout(()=>benMv.pause(),d*1000)}catch(_){}benT=setTimeout(benLoop,6500)};
+const benMv=$("benMv"),benS=spinner(benMv);benS.r="1.75m";benS.ph0=70;benS.amp=4;benS.sp=.7;track(benS);
+let benT=null;const benLoop=()=>{try{benMv.pause();benMv.currentTime=0}catch(_){}};
 if("IntersectionObserver"in window)new IntersectionObserver(es=>es.forEach(e=>{benS.on=e.isIntersecting;if(e.isIntersecting){loadMV();clearTimeout(benT);benT=setTimeout(benLoop,1500)}else clearTimeout(benT)}),{threshold:.3}).observe(benMv);
 
 /* product modal: galeria */
